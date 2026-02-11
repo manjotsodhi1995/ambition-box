@@ -36,16 +36,16 @@ body {
 }
 
 .main {
-  
-  position: center;
+  position: relative;
   z-index: 1; 
   left: 0;
   top: 0;
   width: 40%; 
-  height: 40%;
+  min-width: 300px;
+  height: auto;
   box-sizing: border-box;
   padding-top: 10px;
- 
+  margin: 0 auto;
 }
 .avatar{
   height: 150px;
@@ -63,38 +63,69 @@ margin-top: 5%;
   background-color: #21759b;
   border: none;
   color: white;
-  padding: 10px 20px;
+  padding: 12px 24px;
   text-align: center;
   text-decoration: none;
   display: inline-block;
   font-size: 15px;
-  margin-left: 50%;
-  border-radius: 10%;
+  margin-left: calc(50% - 50px);
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.button:hover {
+  background-color: #1a5f8a;
 }
 
 </style>
 </head>
 <body>
       
-<form class ="main">
+<form class="main" onsubmit="handleLogin(event)">
  <div class="imgcontainer">
- <img src="image.bmp" alt="Avatar" class="avatar">
+ <img src="https://picsum.photos/seed/avatar/150/150.jpg" alt="Avatar" class="avatar">
     </div>
 <div id="container"> 
-<div class = "center">
+<div class="center">
 <label for="username">Username or Email Address</label>
-<input type="text"  id="username" name="username">
+<input type="text" id="username" name="username" required>
 <label for="password">Password</label>
-<input type="password" id="password" name="password">
+<input type="password" id="password" name="password" required>
 
 <div id="lower">
-<input type="checkbox"><label for="checkbox">Remember Me</label>
-<button class="button" >Login</button>
+<input type="checkbox" id="remember"><label for="remember">Remember Me</label>
+<button type="submit" class="button">Login</button>
 </div>
 </div>
-<p style="margin-left: 5%"> Lost your password?</p>
-<p style="margin-left: 5%"> &#8592; Back To Wishup Blog</p>
+<p style="margin-left: 5%"><a href="#" style="color: #21759b; text-decoration: none;">Lost your password?</a></p>
+<p style="margin-left: 5%"><a href="#" style="color: #21759b; text-decoration: none;">← Back To Wishup Blog</a></p>
+</div>
 </form>
-</div>
+
+<script>
+function handleLogin(event) {
+    event.preventDefault();
+    
+    const username = document.getElementById('username').value;
+    const password = document.getElementById('password').value;
+    const remember = document.getElementById('remember').checked;
+    
+    // Basic validation
+    if (!username || !password) {
+        alert('Please enter both username and password');
+        return;
+    }
+    
+    // Simulate login (replace with actual authentication)
+    console.log('Login attempt:', { username, remember });
+    
+    // For demo purposes, show success message
+    alert('Login successful! Welcome ' + username);
+    
+    // Redirect or handle successful login here
+    // window.location.href = '/dashboard';
+}
+</script>
 </body>
 </html>
