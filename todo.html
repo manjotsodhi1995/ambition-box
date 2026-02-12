@@ -6,6 +6,48 @@
   <title>Todo App</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
+    :root {
+      --bg-gradient-start: #667eea;
+      --bg-gradient-end: #764ba2;
+      --card-bg: #fff;
+      --text-primary: #333;
+      --text-secondary: #999;
+      --text-muted: #bbb;
+      --text-header: #fff;
+      --text-header-subtitle: rgba(255, 255, 255, 0.7);
+      --border-color: #f0f0f0;
+      --border-color-light: #f5f5f5;
+      --hover-bg: #fafafa;
+      --toolbar-bg: #fafafa;
+      --scrollbar-thumb: #ddd;
+      --checkbox-border: #ddd;
+      --delete-hover-bg: #fef0ef;
+      --delete-hover-color: #e74c3c;
+      --shadow-card: 0 20px 60px rgba(0, 0, 0, 0.15), 0 4px 12px rgba(0, 0, 0, 0.08);
+      --shadow-text: 0 2px 10px rgba(0, 0, 0, 0.15);
+    }
+
+    body.dark-theme {
+      --bg-gradient-start: #1a1a2e;
+      --bg-gradient-end: #16213e;
+      --card-bg: #0f3460;
+      --text-primary: #e8e8e8;
+      --text-secondary: #a0a0a0;
+      --text-muted: #707070;
+      --text-header: #fff;
+      --text-header-subtitle: rgba(255, 255, 255, 0.6);
+      --border-color: #1e4976;
+      --border-color-light: #1a3a5c;
+      --hover-bg: #133a5e;
+      --toolbar-bg: #0a2540;
+      --scrollbar-thumb: #2a5a8a;
+      --checkbox-border: #4a7ba7;
+      --delete-hover-bg: #4a1f1f;
+      --delete-hover-color: #ff6b6b;
+      --shadow-card: 0 20px 60px rgba(0, 0, 0, 0.4), 0 4px 12px rgba(0, 0, 0, 0.3);
+      --shadow-text: 0 2px 10px rgba(0, 0, 0, 0.3);
+    }
+
     *, *::before, *::after {
       margin: 0;
       padding: 0;
@@ -14,11 +56,12 @@
 
     body {
       font-family: 'Inter', Arial, Helvetica, sans-serif;
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
       min-height: 100vh;
       display: flex;
       justify-content: center;
       padding: 40px 16px 60px;
+      transition: background 0.3s ease;
     }
 
     .app {
@@ -30,30 +73,59 @@
     .header {
       text-align: center;
       margin-bottom: 32px;
+      position: relative;
     }
 
     .header h1 {
       font-size: 42px;
       font-weight: 700;
-      color: #fff;
+      color: var(--text-header);
       letter-spacing: 8px;
       text-transform: uppercase;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+      text-shadow: var(--shadow-text);
     }
 
     .header p {
-      color: rgba(255, 255, 255, 0.7);
+      color: var(--text-header-subtitle);
       font-size: 14px;
       margin-top: 6px;
       font-weight: 300;
     }
 
+    .theme-toggle {
+      position: absolute;
+      top: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.15);
+      border: none;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(10px);
+    }
+
+    .theme-toggle:hover {
+      background: rgba(255, 255, 255, 0.25);
+      transform: rotate(20deg) scale(1.1);
+    }
+
+    .theme-toggle:active {
+      transform: rotate(20deg) scale(0.95);
+    }
+
     /* Card */
     .card {
-      background: #fff;
+      background: var(--card-bg);
       border-radius: 16px;
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15), 0 4px 12px rgba(0, 0, 0, 0.08);
+      box-shadow: var(--shadow-card);
       overflow: hidden;
+      transition: background 0.3s ease, box-shadow 0.3s ease;
     }
 
     /* Input area */
@@ -61,7 +133,7 @@
       display: flex;
       align-items: center;
       padding: 20px 24px;
-      border-bottom: 1px solid #f0f0f0;
+      border-bottom: 1px solid var(--border-color);
       gap: 12px;
     }
 
@@ -71,13 +143,13 @@
       outline: none;
       font-size: 16px;
       font-family: 'Inter', Arial, sans-serif;
-      color: #333;
+      color: var(--text-primary);
       padding: 12px 0;
       background: transparent;
     }
 
     .input-area input::placeholder {
-      color: #bbb;
+      color: var(--text-muted);
       font-weight: 300;
     }
 
@@ -116,7 +188,7 @@
     }
 
     .todo-list::-webkit-scrollbar-thumb {
-      background: #ddd;
+      background: var(--scrollbar-thumb);
       border-radius: 3px;
     }
 
@@ -124,14 +196,14 @@
       display: flex;
       align-items: center;
       padding: 16px 24px;
-      border-bottom: 1px solid #f5f5f5;
+      border-bottom: 1px solid var(--border-color-light);
       gap: 14px;
       animation: slideIn 0.25s ease;
       transition: background 0.15s ease;
     }
 
     .todo-item:hover {
-      background: #fafafa;
+      background: var(--hover-bg);
     }
 
     .todo-item:last-child {
@@ -154,7 +226,7 @@
       width: 22px;
       height: 22px;
       border-radius: 50%;
-      border: 2px solid #ddd;
+      border: 2px solid var(--checkbox-border);
       cursor: pointer;
       flex-shrink: 0;
       display: flex;
@@ -185,7 +257,7 @@
     .todo-text {
       flex: 1;
       font-size: 15px;
-      color: #333;
+      color: var(--text-primary);
       line-height: 1.4;
       transition: all 0.25s ease;
       word-break: break-word;
@@ -193,7 +265,7 @@
 
     .todo-item.completed .todo-text {
       text-decoration: line-through;
-      color: #bbb;
+      color: var(--text-muted);
     }
 
     /* Delete button */
@@ -202,7 +274,7 @@
       border: none;
       cursor: pointer;
       font-size: 18px;
-      color: #ccc;
+      color: var(--text-muted);
       padding: 4px 6px;
       border-radius: 6px;
       transition: all 0.15s ease;
@@ -216,15 +288,15 @@
     }
 
     .delete-btn:hover {
-      color: #e74c3c;
-      background: #fef0ef;
+      color: var(--delete-hover-color);
+      background: var(--delete-hover-bg);
     }
 
     /* Empty state */
     .empty-state {
       text-align: center;
       padding: 48px 24px;
-      color: #bbb;
+      color: var(--text-muted);
     }
 
     .empty-state .emoji {
@@ -243,16 +315,17 @@
       align-items: center;
       justify-content: space-between;
       padding: 14px 24px;
-      border-top: 1px solid #f0f0f0;
-      background: #fafafa;
+      border-top: 1px solid var(--border-color);
+      background: var(--toolbar-bg);
       border-radius: 0 0 16px 16px;
       flex-wrap: wrap;
       gap: 8px;
+      transition: background 0.3s ease;
     }
 
     .todo-count {
       font-size: 13px;
-      color: #999;
+      color: var(--text-secondary);
       font-weight: 400;
     }
 
@@ -288,14 +361,14 @@
       border: none;
       font-size: 13px;
       font-family: 'Inter', Arial, sans-serif;
-      color: #999;
+      color: var(--text-secondary);
       cursor: pointer;
       transition: color 0.15s ease;
       font-weight: 400;
     }
 
     .clear-btn:hover {
-      color: #e74c3c;
+      color: var(--delete-hover-color);
     }
 
     /* Responsive */
@@ -332,6 +405,7 @@
 
   <div class="app">
     <div class="header">
+      <button class="theme-toggle" id="themeToggle" title="Toggle theme">🌙</button>
       <h1>Todos</h1>
       <p>Stay organized, get things done</p>
     </div>
@@ -361,6 +435,7 @@
       'use strict';
 
       var STORAGE_KEY = 'todo-app-items';
+      var THEME_KEY = 'todo-app-theme';
       var currentFilter = 'all';
 
       var inputEl = document.getElementById('todoInput');
@@ -370,6 +445,7 @@
       var countEl = document.getElementById('todoCount');
       var clearBtn = document.getElementById('clearCompleted');
       var filterBtns = document.querySelectorAll('.filter-btn');
+      var themeToggleEl = document.getElementById('themeToggle');
 
       function loadTodos() {
         try {
@@ -531,6 +607,50 @@
 
       /* Event: Clear completed */
       clearBtn.addEventListener('click', clearCompleted);
+
+      /* Theme Management */
+      function loadTheme() {
+        try {
+          var theme = localStorage.getItem(THEME_KEY);
+          return theme || 'light';
+        } catch (e) {
+          return 'light';
+        }
+      }
+
+      function saveTheme(theme) {
+        try {
+          localStorage.setItem(THEME_KEY, theme);
+        } catch (e) {
+          /* storage unavailable */
+        }
+      }
+
+      function applyTheme(theme) {
+        if (theme === 'dark') {
+          document.body.classList.add('dark-theme');
+          themeToggleEl.textContent = '☀️';
+          themeToggleEl.title = 'Switch to light mode';
+        } else {
+          document.body.classList.remove('dark-theme');
+          themeToggleEl.textContent = '🌙';
+          themeToggleEl.title = 'Switch to dark mode';
+        }
+      }
+
+      function toggleTheme() {
+        var currentTheme = document.body.classList.contains('dark-theme') ? 'dark' : 'light';
+        var newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+        applyTheme(newTheme);
+        saveTheme(newTheme);
+      }
+
+      /* Event: Theme toggle */
+      themeToggleEl.addEventListener('click', toggleTheme);
+
+      /* Initialize theme */
+      var initialTheme = loadTheme();
+      applyTheme(initialTheme);
 
       /* Initial render */
       render();
