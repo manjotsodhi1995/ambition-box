@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Ambition Box</title>
+  <style>
+    :root {
+      --primary: #21759b;
+      --text: #1f2933;
+      --muted: #5f6b76;
+      --surface: #ffffff;
+      --surface-alt: #f4f6f8;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: var(--surface-alt);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), #35a6d4);
+      color: white;
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0 0 10px;
+      font-size: 2.8rem;
+      letter-spacing: 0.04em;
+    }
+
+    header p {
+      margin: 0 auto;
+      max-width: 600px;
+      font-size: 1.1rem;
+    }
+
+    main {
+      max-width: 900px;
+      margin: -40px auto 60px;
+      padding: 0 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: 18px;
+      box-shadow: 0 25px 60px rgba(33, 117, 155, 0.08);
+      padding: 40px;
+      margin-bottom: 30px;
+    }
+
+    .card h2 {
+      margin-top: 0;
+      color: var(--primary);
+      font-size: 1.8rem;
+    }
+
+    .mission {
+      font-size: 1.1rem;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 20px;
+      margin-top: 30px;
+    }
+
+    .stat {
+      background: var(--surface-alt);
+      padding: 20px;
+      border-radius: 14px;
+      text-align: center;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 2rem;
+      color: var(--primary);
+      margin-bottom: 5px;
+    }
+
+    .values-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .values-list li {
+      border-left: 4px solid var(--primary);
+      padding: 14px 18px;
+      background: var(--surface-alt);
+      border-radius: 10px;
+    }
+
+    .cta {
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    .cta a {
+      display: inline-block;
+      padding: 12px 28px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      letter-spacing: 0.02em;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .cta a:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 15px 25px rgba(33, 117, 155, 0.3);
+    }
+
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 2.2rem;
+      }
+
+      .card {
+        padding: 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>About Ambition Box</h1>
+    <p>We build intuitive workflows that help passionate creators, writers, and entrepreneurs run their digital presence with confidence.</p>
+  </header>
+
+  <main>
+    <section class="card mission">
+      <h2>Our Mission</h2>
+      <p>Ambition Box started as a side project to simplify everyday publishing tasks. Today, we empower thousands of storytellers with reliable tools crafted for clarity, speed, and accessibility. From quick logins to polished editorial experiences, we obsess over the details so makers can stay focused on their craft.</p>
+    </section>
+
+    <section class="card">
+      <h2>Impact at a Glance</h2>
+      <div class="stats">
+        <div class="stat">
+          <strong>8K+</strong>
+          Sites launched on Ambition Box
+        </div>
+        <div class="stat">
+          <strong>45</strong>
+          Countries with daily users
+        </div>
+        <div class="stat">
+          <strong>120M</strong>
+          Monthly page views served
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Values We Live By</h2>
+      <ul class="values-list">
+        <li>Design for accessibility first.</li>
+        <li>Ship fast, learn faster.</li>
+        <li>Celebrate community contributions.</li>
+        <li>Protect data with rigorous security.</li>
+        <li>Communicate transparently with our users.</li>
+        <li>Balance ambition with thoughtful simplicity.</li>
+      </ul>
+    </section>
+
+    <section class="card cta">
+      <h2>Ready to explore?</h2>
+      <p>Jump back into the dashboard to keep building bold ideas.</p>
+      <a href="ambition.html">Return to Login</a>
+    </section>
+  </main>
+</body>
+</html>
