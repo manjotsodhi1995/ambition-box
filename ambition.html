@@ -1,100 +1,243 @@
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculator Tool</title>
 <style>
-body {font-family: Arial, Helvetica, sans-serif;}
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #d1d1d1;
+  }
 
+  .calculator {
+    width: 320px;
+    background: #ffffff;
+    border: 1px solid #cfcfcf;
+    border-radius: 12px;
+    padding: 16px;
+    box-sizing: border-box;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  }
 
-input[type=text], input[type=password] {
-  width: 100%;
-  padding: 12px 20px;
-  margin-bottom: 20px;
-  margin-top: 10px;
-  display: inline-block;
-  border: 1px solid #ccc;
-  box-sizing: border-box;
-  background-color: whitesmoke;
-}
+  .display {
+    width: 100%;
+    height: 60px;
+    margin-bottom: 14px;
+    padding: 10px 12px;
+    font-size: 28px;
+    text-align: right;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background: whitesmoke;
+    box-sizing: border-box;
+    overflow: hidden;
+  }
 
-.imgcontainer {
-  text-align: center;
-  position: relative;
-}
+  .buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
 
+  button {
+    height: 48px;
+    border: none;
+    border-radius: 8px;
+    font-size: 18px;
+    cursor: pointer;
+    background: #efefef;
+    color: #222;
+  }
 
+  button:hover {
+    background: #e1e1e1;
+  }
 
-#container {
-padding: 6px;
-  
-}
-form {
-    margin: 0 auto;
-    margin-top: 20px;
-}
+  .operator {
+    background: #d8e8f1;
+  }
 
-body {
-  background-color: #d1d1d1;
-}
+  .operator:hover {
+    background: #c7deea;
+  }
 
-.main {
-  
-  position: center;
-  z-index: 1; 
-  left: 0;
-  top: 0;
-  width: 40%; 
-  height: 40%;
-  box-sizing: border-box;
-  padding-top: 10px;
- 
-}
-.avatar{
-  height: 150px;
-  width:150px;
-}
-.center {
+  .action {
+    background: #f2dede;
+  }
 
-margin-top: 5%;
- padding:9%;
- border: 1px solid #ccc;
- background-color:white;
- 
-}
-.button {
-  background-color: #21759b;
-  border: none;
-  color: white;
-  padding: 10px 20px;
-  text-align: center;
-  text-decoration: none;
-  display: inline-block;
-  font-size: 15px;
-  margin-left: 50%;
-  border-radius: 10%;
-}
+  .action:hover {
+    background: #ebcaca;
+  }
 
+  .equal {
+    background: #21759b;
+    color: #fff;
+  }
+
+  .equal:hover {
+    background: #1b6282;
+  }
+
+  .zero {
+    grid-column: span 2;
+  }
 </style>
 </head>
 <body>
-      
-<form class ="main">
- <div class="imgcontainer">
- <img src="image.bmp" alt="Avatar" class="avatar">
-    </div>
-<div id="container"> 
-<div class = "center">
-<label for="username">Username or Email Address</label>
-<input type="text"  id="username" name="username">
-<label for="password">Password</label>
-<input type="password" id="password" name="password">
+  <div class="calculator">
+    <div id="display" class="display">0</div>
+    <div class="buttons">
+      <button class="action" data-action="clear">C</button>
+      <button class="action" data-action="delete">DEL</button>
+      <button class="operator" data-value="/">÷</button>
+      <button class="operator" data-value="*">×</button>
 
-<div id="lower">
-<input type="checkbox"><label for="checkbox">Remember Me</label>
-<button class="button" >Login</button>
-</div>
-</div>
-<p style="margin-left: 5%"> Lost your password?</p>
-<p style="margin-left: 5%"> &#8592; Back To Wishup Blog</p>
-</form>
-</div>
+      <button data-value="7">7</button>
+      <button data-value="8">8</button>
+      <button data-value="9">9</button>
+      <button class="operator" data-value="-">−</button>
+
+      <button data-value="4">4</button>
+      <button data-value="5">5</button>
+      <button data-value="6">6</button>
+      <button class="operator" data-value="+">+</button>
+
+      <button data-value="1">1</button>
+      <button data-value="2">2</button>
+      <button data-value="3">3</button>
+      <button class="equal" data-action="equals">=</button>
+
+      <button class="zero" data-value="0">0</button>
+      <button data-value=".">.</button>
+    </div>
+  </div>
+
+<script>
+  (function () {
+    var display = document.getElementById('display');
+    var expression = '';
+
+    function updateDisplay(value) {
+      display.textContent = value || '0';
+    }
+
+    function isOperator(char) {
+      return ['+', '-', '*', '/'].indexOf(char) !== -1;
+    }
+
+    function getCurrentNumberSegment(expr) {
+      var parts = expr.split(/[-+*/]/);
+      return parts[parts.length - 1] || '';
+    }
+
+    function appendValue(value) {
+      if (expression === 'Error') {
+        expression = '';
+      }
+
+      if (value === '.') {
+        var segment = getCurrentNumberSegment(expression);
+        if (segment.indexOf('.') !== -1) {
+          return;
+        }
+        if (segment === '') {
+          expression += '0';
+        }
+      }
+
+      if (isOperator(value)) {
+        if (expression === '') {
+          return;
+        }
+        var lastChar = expression.charAt(expression.length - 1);
+        if (isOperator(lastChar)) {
+          expression = expression.slice(0, -1);
+        }
+      }
+
+      expression += value;
+      updateDisplay(expression);
+    }
+
+    function clearAll() {
+      expression = '';
+      updateDisplay('0');
+    }
+
+    function deleteLast() {
+      if (expression === 'Error') {
+        clearAll();
+        return;
+      }
+      expression = expression.slice(0, -1);
+      updateDisplay(expression || '0');
+    }
+
+    function calculate() {
+      if (!expression) {
+        return;
+      }
+
+      var lastChar = expression.charAt(expression.length - 1);
+      if (isOperator(lastChar)) {
+        expression = expression.slice(0, -1);
+      }
+
+      if (!expression) {
+        updateDisplay('0');
+        return;
+      }
+
+      try {
+        var result = Function('"use strict"; return (' + expression + ')')();
+        if (!isFinite(result)) {
+          throw new Error('Invalid result');
+        }
+        expression = String(result);
+        updateDisplay(expression);
+      } catch (error) {
+        expression = 'Error';
+        updateDisplay('Error');
+      }
+    }
+
+    document.querySelector('.buttons').addEventListener('click', function (event) {
+      var target = event.target;
+      if (target.tagName !== 'BUTTON') {
+        return;
+      }
+
+      var action = target.getAttribute('data-action');
+      var value = target.getAttribute('data-value');
+
+      if (action === 'clear') {
+        clearAll();
+        return;
+      }
+
+      if (action === 'delete') {
+        deleteLast();
+        return;
+      }
+
+      if (action === 'equals') {
+        calculate();
+        return;
+      }
+
+      if (value) {
+        appendValue(value);
+      }
+    });
+
+    updateDisplay('0');
+  })();
+</script>
 </body>
 </html>
