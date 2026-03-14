@@ -1,100 +1,314 @@
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<style>
-body {font-family: Arial, Helvetica, sans-serif;}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Todo List</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
 
+    :root {
+      color-scheme: light;
+      --page-bg: #f2f4f7;
+      --surface-bg: #ffffff;
+      --surface-border: #e4e7eb;
+      --text-primary: #102a43;
+      --text-secondary: #7b8794;
+      --text-body: #1f2933;
+      --shadow-color: rgba(31, 41, 51, 0.12);
+      --button-bg: #2f80ed;
+      --button-text: #ffffff;
+      --badge-bg: #d7e2f9;
+      --badge-text: #2f5fbf;
+      --muted-bg: #f8fafc;
+      --action-bg: #f0f4f8;
+      --action-text: #52606d;
+      --complete-bg: #f0fdf4;
+      --complete-border: #b7ebc6;
+    }
 
-input[type=text], input[type=password] {
-  width: 100%;
-  padding: 12px 20px;
-  margin-bottom: 20px;
-  margin-top: 10px;
-  display: inline-block;
-  border: 1px solid #ccc;
-  box-sizing: border-box;
-  background-color: whitesmoke;
-}
+    body.dark {
+      color-scheme: dark;
+      --page-bg: #0f172a;
+      --surface-bg: #111c36;
+      --surface-border: #243152;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-body: #e2e8f0;
+      --shadow-color: rgba(15, 23, 42, 0.6);
+      --button-bg: #38bdf8;
+      --button-text: #0f172a;
+      --badge-bg: #1d4ed8;
+      --badge-text: #e0f2fe;
+      --muted-bg: #0b1224;
+      --action-bg: #1f2a44;
+      --action-text: #cbd5f5;
+      --complete-bg: #12261a;
+      --complete-border: #1f4d2d;
+    }
 
-.imgcontainer {
-  text-align: center;
-  position: relative;
-}
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--page-bg);
+      color: var(--text-body);
+      transition: background 0.25s ease, color 0.25s ease;
+    }
 
+    .page {
+      max-width: 680px;
+      margin: 60px auto;
+      padding: 32px;
+      background: var(--surface-bg);
+      border-radius: 16px;
+      box-shadow: 0 12px 30px var(--shadow-color);
+      transition: background 0.25s ease, box-shadow 0.25s ease;
+    }
 
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+    }
 
-#container {
-padding: 6px;
-  
-}
-form {
-    margin: 0 auto;
-    margin-top: 20px;
-}
+    h1 {
+      margin: 0;
+      font-size: 28px;
+      color: var(--text-primary);
+    }
 
-body {
-  background-color: #d1d1d1;
-}
+    .date {
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
 
-.main {
-  
-  position: center;
-  z-index: 1; 
-  left: 0;
-  top: 0;
-  width: 40%; 
-  height: 40%;
-  box-sizing: border-box;
-  padding-top: 10px;
- 
-}
-.avatar{
-  height: 150px;
-  width:150px;
-}
-.center {
+    .new-task {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
 
-margin-top: 5%;
- padding:9%;
- border: 1px solid #ccc;
- background-color:white;
- 
-}
-.button {
-  background-color: #21759b;
-  border: none;
-  color: white;
-  padding: 10px 20px;
-  text-align: center;
-  text-decoration: none;
-  display: inline-block;
-  font-size: 15px;
-  margin-left: 50%;
-  border-radius: 10%;
-}
+    .new-task input {
+      flex: 1;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--surface-border);
+      font-size: 16px;
+      background: transparent;
+      color: var(--text-body);
+    }
 
-</style>
+    .new-task button {
+      padding: 12px 18px;
+      border: none;
+      border-radius: 10px;
+      background: var(--button-bg);
+      color: var(--button-text);
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .theme-toggle {
+      border: 1px solid var(--surface-border);
+      background: transparent;
+      color: var(--text-body);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: border-color 0.25s ease, color 0.25s ease;
+    }
+
+    .summary {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 16px;
+      background: var(--muted-bg);
+      border-radius: 12px;
+      font-size: 14px;
+      margin-bottom: 20px;
+      color: var(--text-secondary);
+    }
+
+    ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 14px;
+    }
+
+    li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px;
+      border: 1px solid var(--surface-border);
+      border-radius: 12px;
+      background: var(--surface-bg);
+    }
+
+    .task-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .task-meta {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .complete {
+      border-color: var(--complete-border);
+      background: var(--complete-bg);
+    }
+
+    .complete .task-title {
+      text-decoration: line-through;
+      color: var(--text-secondary);
+    }
+
+    .actions button {
+      border: none;
+      background: var(--action-bg);
+      color: var(--action-text);
+      padding: 6px 12px;
+      border-radius: 8px;
+      margin-left: 8px;
+      cursor: pointer;
+      font-size: 12px;
+    }
+  </style>
 </head>
 <body>
-      
-<form class ="main">
- <div class="imgcontainer">
- <img src="image.bmp" alt="Avatar" class="avatar">
-    </div>
-<div id="container"> 
-<div class = "center">
-<label for="username">Username or Email Address</label>
-<input type="text"  id="username" name="username">
-<label for="password">Password</label>
-<input type="password" id="password" name="password">
+  <main class="page">
+    <header>
+      <div>
+        <h1>Today&#39;s Todo List</h1>
+        <p class="date">Friday, 24 May</p>
+      </div>
+      <div>
+        <button class="theme-toggle" type="button" aria-pressed="false">Dark mode</button>
+        <span class="badge">5 Tasks</span>
+      </div>
+    </header>
 
-<div id="lower">
-<input type="checkbox"><label for="checkbox">Remember Me</label>
-<button class="button" >Login</button>
-</div>
-</div>
-<p style="margin-left: 5%"> Lost your password?</p>
-<p style="margin-left: 5%"> &#8592; Back To Wishup Blog</p>
-</form>
-</div>
+    <section class="new-task">
+      <input type="text" placeholder="Add a new task" aria-label="Add a new task">
+      <button type="button">Add</button>
+    </section>
+
+    <div class="summary">
+      <span>Focus: Design sprint planning &amp; personal goals</span>
+      <span>3 remaining • 2 completed</span>
+    </div>
+
+    <ul>
+      <li>
+        <div class="task-info">
+          <input type="checkbox" aria-label="Mark as complete">
+          <div>
+            <div class="task-title">Review product brief and align priorities</div>
+            <div class="task-meta">9:00 AM • Work</div>
+          </div>
+        </div>
+        <div class="actions">
+          <button type="button">Edit</button>
+          <button type="button">Delete</button>
+        </div>
+      </li>
+      <li>
+        <div class="task-info">
+          <input type="checkbox" aria-label="Mark as complete">
+          <div>
+            <div class="task-title">Prepare slides for kickoff meeting</div>
+            <div class="task-meta">11:30 AM • Work</div>
+          </div>
+        </div>
+        <div class="actions">
+          <button type="button">Edit</button>
+          <button type="button">Delete</button>
+        </div>
+      </li>
+      <li class="complete">
+        <div class="task-info">
+          <input type="checkbox" aria-label="Mark as complete" checked>
+          <div>
+            <div class="task-title">Pay utilities and schedule dentist</div>
+            <div class="task-meta">8:15 AM • Personal</div>
+          </div>
+        </div>
+        <div class="actions">
+          <button type="button">Edit</button>
+          <button type="button">Delete</button>
+        </div>
+      </li>
+      <li>
+        <div class="task-info">
+          <input type="checkbox" aria-label="Mark as complete">
+          <div>
+            <div class="task-title">Walk the dog and grab groceries</div>
+            <div class="task-meta">4:00 PM • Personal</div>
+          </div>
+        </div>
+        <div class="actions">
+          <button type="button">Edit</button>
+          <button type="button">Delete</button>
+        </div>
+      </li>
+      <li class="complete">
+        <div class="task-info">
+          <input type="checkbox" aria-label="Mark as complete" checked>
+          <div>
+            <div class="task-title">Evening stretch and reading</div>
+            <div class="task-meta">8:30 PM • Wellness</div>
+          </div>
+        </div>
+        <div class="actions">
+          <button type="button">Edit</button>
+          <button type="button">Delete</button>
+        </div>
+      </li>
+    </ul>
+  </main>
+  <script>
+    const toggleButton = document.querySelector('.theme-toggle');
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const storedTheme = localStorage.getItem('theme');
+    const useDark = storedTheme ? storedTheme === 'dark' : prefersDark;
+
+    if (useDark) {
+      document.body.classList.add('dark');
+    }
+
+    const updateToggleLabel = () => {
+      const isDark = document.body.classList.contains('dark');
+      toggleButton.textContent = isDark ? 'Light mode' : 'Dark mode';
+      toggleButton.setAttribute('aria-pressed', String(isDark));
+    };
+
+    updateToggleLabel();
+
+    toggleButton.addEventListener('click', () => {
+      document.body.classList.toggle('dark');
+      const nextTheme = document.body.classList.contains('dark') ? 'dark' : 'light';
+      localStorage.setItem('theme', nextTheme);
+      updateToggleLabel();
+    });
+  </script>
 </body>
 </html>
