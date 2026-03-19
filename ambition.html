@@ -1,100 +1,164 @@
 <html>
 <head>
 <style>
-body {font-family: Arial, Helvetica, sans-serif;}
+:root {
+  color-scheme: light dark;
+  --bg: #eef1f5;
+  --card-bg: #ffffff;
+  --text: #1f2937;
+  --muted: #4b5563;
+  --border: #d1d5db;
+  --input-bg: #f8fafc;
+  --button-bg: #21759b;
+  --button-text: #ffffff;
+  --button-hover: #1b5f7d;
+}
 
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f172a;
+    --card-bg: #111827;
+    --text: #e5e7eb;
+    --muted: #cbd5e1;
+    --border: #334155;
+    --input-bg: #1f2937;
+    --button-bg: #38bdf8;
+    --button-text: #0f172a;
+    --button-hover: #7dd3fc;
+  }
+}
 
-input[type=text], input[type=password] {
-  width: 100%;
-  padding: 12px 20px;
-  margin-bottom: 20px;
-  margin-top: 10px;
-  display: inline-block;
-  border: 1px solid #ccc;
+* {
   box-sizing: border-box;
-  background-color: whitesmoke;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 24px 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+.main {
+  width: min(92vw, 420px);
 }
 
 .imgcontainer {
   text-align: center;
-  position: relative;
+  margin-bottom: 12px;
 }
 
-
-
-#container {
-padding: 6px;
-  
-}
-form {
-    margin: 0 auto;
-    margin-top: 20px;
+.avatar {
+  width: 120px;
+  height: 120px;
+  max-width: 100%;
 }
 
-body {
-  background-color: #d1d1d1;
-}
-
-.main {
-  
-  position: center;
-  z-index: 1; 
-  left: 0;
-  top: 0;
-  width: 40%; 
-  height: 40%;
-  box-sizing: border-box;
-  padding-top: 10px;
- 
-}
-.avatar{
-  height: 150px;
-  width:150px;
-}
 .center {
-
-margin-top: 5%;
- padding:9%;
- border: 1px solid #ccc;
- background-color:white;
- 
+  border: 1px solid var(--border);
+  background-color: var(--card-bg);
+  border-radius: 10px;
+  padding: 24px;
 }
+
+label {
+  display: block;
+  font-size: 0.95rem;
+  margin-bottom: 8px;
+}
+
+input[type=text],
+input[type=password] {
+  width: 100%;
+  padding: 12px 14px;
+  margin-bottom: 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background-color: var(--input-bg);
+  color: var(--text);
+}
+
+#lower {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.remember {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
 .button {
-  background-color: #21759b;
+  background-color: var(--button-bg);
   border: none;
-  color: white;
-  padding: 10px 20px;
-  text-align: center;
-  text-decoration: none;
-  display: inline-block;
-  font-size: 15px;
-  margin-left: 50%;
-  border-radius: 10%;
+  color: var(--button-text);
+  padding: 10px 18px;
+  font-size: 0.95rem;
+  border-radius: 8px;
+  cursor: pointer;
 }
 
+.button:hover {
+  background-color: var(--button-hover);
+}
+
+.meta {
+  margin: 12px 4px 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+@media (max-width: 480px) {
+  body {
+    padding: 16px 12px;
+  }
+
+  .center {
+    padding: 18px;
+  }
+
+  .button {
+    width: 100%;
+  }
+
+  #lower {
+    align-items: stretch;
+  }
+}
 </style>
 </head>
 <body>
-      
-<form class ="main">
- <div class="imgcontainer">
- <img src="image.bmp" alt="Avatar" class="avatar">
-    </div>
-<div id="container"> 
-<div class = "center">
-<label for="username">Username or Email Address</label>
-<input type="text"  id="username" name="username">
-<label for="password">Password</label>
-<input type="password" id="password" name="password">
+<form class="main">
+  <div class="imgcontainer">
+    <img src="image.bmp" alt="Avatar" class="avatar">
+  </div>
 
-<div id="lower">
-<input type="checkbox"><label for="checkbox">Remember Me</label>
-<button class="button" >Login</button>
-</div>
-</div>
-<p style="margin-left: 5%"> Lost your password?</p>
-<p style="margin-left: 5%"> &#8592; Back To Wishup Blog</p>
+  <div class="center">
+    <label for="username">Username or Email Address</label>
+    <input type="text" id="username" name="username">
+
+    <label for="password">Password</label>
+    <input type="password" id="password" name="password">
+
+    <div id="lower">
+      <label class="remember"><input type="checkbox">Remember Me</label>
+      <button type="button" class="button">Login</button>
+    </div>
+  </div>
+
+  <p class="meta">Lost your password?</p>
+  <p class="meta">&#8592; Back To Wishup Blog</p>
 </form>
-</div>
 </body>
 </html>
